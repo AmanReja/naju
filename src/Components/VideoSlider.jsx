@@ -7,13 +7,17 @@ import {
   X,
   Clock,
   WandSparkles,
+  ExternalLink,
 } from "lucide-react";
 import { useSettings } from "../Context/SettingsContext";
 import Mind from "../assets/images/mind.jpeg";
 import Hypnosis from "../assets/images/hypnosis.jpeg";
 import Magic from "../assets/images/magic.jpeg";
+import Hand from "../assets/images/hand.jpeg";
+import Skill from "../assets/images/skill.jpeg";
+// Optional: if you want to play your local .mp4 file, import it like this:
+// import PromoVideo from "../assets/videos/magic.mp4";
 
-// Replace `thumbnail` and `videoUrl` with your real video imports, YouTube embed URLs, or image paths
 const trainingVideos = [
   {
     id: 1,
@@ -21,8 +25,9 @@ const trainingVideos = [
     author: "Tutorial Guruji {Naju}",
     category: "Live Session",
     duration: "14:20",
-    thumbnail: Mind, // e.g. import thumb1 from "../assets/images/mind-relax.jpg"
-    videoUrl: "", // e.g. "https://www.youtube.com/embed/VIDEO_ID" or local .mp4 import
+    thumbnail: Mind,
+    videoUrl: "https://youtu.be/nU6TQFZm9Xg?si=xtkkD0NmL71kXfgx", // Put PromoVideo or a YouTube URL here
+    startTime: 38, // Optional: starts at 0:38 if using your combined promo video
   },
   {
     id: 2,
@@ -31,7 +36,8 @@ const trainingVideos = [
     category: "Masterclass",
     duration: "22:45",
     thumbnail: Hypnosis,
-    videoUrl: "",
+    videoUrl: "https://youtube.com/shorts/3j8_mcDSFpc?si=Yf6fnWrTIxcpnJOA",
+    startTime: 18,
   },
   {
     id: 3,
@@ -40,18 +46,39 @@ const trainingVideos = [
     category: "Stage Moment",
     duration: "09:15",
     thumbnail: Magic,
-    videoUrl: "",
+    videoUrl: "https://youtu.be/7GG24VJu8WE?si=gpxMctc1-PXqRfcm",
+    startTime: 15,
   },
-//   {
-//     id: 4,
-//     title: "Mind Reading Practice",
-//     author: "Tutorial Guruji {Naju}",
-//     category: "Practice Lab",
-//     duration: "16:40",
-//     thumbnail: "",
-//     videoUrl: "",
-//   },
+  {
+    id: 3,
+    title: "Slide of hand trick",
+    author: "Tutorial Guruji {Naju}",
+    category: "Stage Moment",
+    duration: "09:15",
+    thumbnail: Hand,
+    videoUrl: "https://youtu.be/amfQ2AVtjvc?si=Pm-PEf9pSmZUZ2Zf",
+    startTime: 15,
+  },
+  {
+    id: 3,
+    title: "No skill no groth",
+    author: "Tutorial Guruji {Naju}",
+    category: "Stage Moment",
+    duration: "09:15",
+    thumbnail: Skill,
+    videoUrl: "https://youtu.be/jo7KuvaxkP4?si=AVUaavKt6z7_HE_B",
+    startTime: 15,
+  },
 ];
+
+// Converts any YouTube link (watch, shorts, live, youtu.be, embed) into its 11-char ID
+function getYouTubeId(url) {
+  if (!url || typeof url !== "string") return null;
+  const match = url.match(
+    /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+  );
+  return match ? match[1] : null;
+}
 
 export default function VideoSlider() {
   const { setting } = useSettings();
@@ -65,7 +92,7 @@ export default function VideoSlider() {
   const handleScroll = () => {
     const container = sliderRef.current;
     if (!container || !container.firstElementChild) return;
-    const cardWidth = container.firstElementChild.offsetWidth + 24; // card width + gap-6
+    const cardWidth = container.firstElementChild.offsetWidth + 24;
     const index = Math.round(container.scrollLeft / cardWidth);
     setActiveIndex(Math.min(Math.max(index, 0), trainingVideos.length - 1));
   };
@@ -91,8 +118,9 @@ export default function VideoSlider() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  const isYouTube = (url) =>
-    url?.includes("youtube.com") || url?.includes("youtu.be");
+  const selectedYtId = selectedVideo
+    ? getYouTubeId(selectedVideo.videoUrl)
+    : null;
 
   return (
     <section
@@ -100,7 +128,7 @@ export default function VideoSlider() {
         isDark ? "dark" : ""
       } relative overflow-hidden bg-gradient-to-b from-[#f6ecd6] via-[#eee0be] to-[#e4ce9f] dark:from-[#070a14] dark:via-[#0d1326] dark:to-[#070a14] px-5 py-16 md:py-24 transition-colors duration-300`}
     >
-      {/* Harry Potter / Wizarding Fonts & Keyframes */}
+      {/* Harry Potter / Wizarding Fonts */}
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600;1,700&display=swap');
 
@@ -138,7 +166,7 @@ export default function VideoSlider() {
             </h2>
           </div>
 
-          {/* Desktop Prev / Next Buttons */}
+          {/* Prev / Next Buttons */}
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -186,7 +214,6 @@ export default function VideoSlider() {
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     ) : (
-                      /* Stylized Fallback Stage Preview if no thumbnail is set yet */
                       <div className="flex h-full w-full flex-col items-center justify-center bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.22),transparent_70%)] p-4 text-center">
                         <WandSparkles className="mb-2 h-8 w-8 text-amber-300/80 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6" />
                         <span className="hp-font-title text-[11px] uppercase tracking-[0.2em] text-amber-200/75">
@@ -198,12 +225,12 @@ export default function VideoSlider() {
                     {/* Dark Cinematic Overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#070a14]/85 via-black/20 to-transparent transition-opacity group-hover:opacity-90" />
 
-                    {/* Category Pill (Top Left) */}
+                    {/* Category Pill */}
                     <span className="hp-font-title absolute left-3 top-3 rounded-full border border-amber-300/30 bg-[#0b1020]/75 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-200 backdrop-blur-md">
                       {video.category}
                     </span>
 
-                    {/* Duration Pill (Top Right) */}
+                    {/* Duration Pill */}
                     <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-black/65 px-2.5 py-1 text-[10px] font-bold text-white/90 backdrop-blur-md">
                       <Clock className="h-3 w-3 text-amber-300" />
                       {video.duration}
@@ -274,7 +301,7 @@ export default function VideoSlider() {
             className="relative w-full max-w-3xl overflow-hidden rounded-3xl border border-[#d4af37]/50 bg-[#0e1424] shadow-2xl"
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
+            <div className="flex items-center justify-between gap-4 border-b border-white/10 px-6 py-4">
               <div>
                 <h3 className="hp-font-title text-base sm:text-lg font-black text-[#fdf5e6]">
                   {selectedVideo.title}
@@ -284,32 +311,57 @@ export default function VideoSlider() {
                 </p>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setSelectedVideo(null)}
-                aria-label="Close video player"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition hover:bg-[#740001]"
-              >
-                <X className="h-4 w-4" />
-              </button>
+              <div className="flex items-center gap-2">
+                {selectedYtId && (
+                  <a
+                    href={`https://www.youtube.com/watch?v=${selectedYtId}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/30 bg-white/5 px-3 py-1.5 text-xs font-bold text-amber-200 transition hover:bg-amber-400 hover:text-[#1d1208]"
+                  >
+                    YouTube
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedVideo(null)}
+                  aria-label="Close video player"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition hover:bg-[#740001]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
             </div>
 
             {/* Video Container */}
             <div className="aspect-video w-full bg-black">
               {selectedVideo.videoUrl ? (
-                isYouTube(selectedVideo.videoUrl) ? (
+                selectedYtId ? (
                   <iframe
-                    src={`${selectedVideo.videoUrl}?autoplay=1`}
+                    src={`https://www.youtube.com/embed/${selectedYtId}?autoplay=1&rel=0${
+                      selectedVideo.startTime
+                        ? `&start=${selectedVideo.startTime}`
+                        : ""
+                    }`}
                     title={selectedVideo.title}
-                    allow="autoplay; encrypted-media; picture-in-picture"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
                     allowFullScreen
-                    className="h-full w-full"
+                    className="h-full w-full border-0"
                   />
                 ) : (
                   <video
                     src={selectedVideo.videoUrl}
                     controls
                     autoPlay
+                    playsInline
+                    onLoadedMetadata={(e) => {
+                      if (selectedVideo.startTime) {
+                        e.currentTarget.currentTime = selectedVideo.startTime;
+                      }
+                    }}
                     className="h-full w-full"
                   />
                 )
@@ -320,8 +372,9 @@ export default function VideoSlider() {
                     Add your video URL or .mp4 import to play
                   </p>
                   <p className="hp-font-book mt-1 text-base text-slate-300">
-                    Update <code className="text-amber-300">videoUrl</code> in{" "}
-                    <code className="text-amber-300">trainingVideos</code>
+                    Set <code className="text-amber-300">videoUrl</code> in{" "}
+                    <code className="text-amber-300">trainingVideos</code> (e.g.{" "}
+                    <code className="text-amber-300">PromoVideo</code> or a YouTube link)
                   </p>
                 </div>
               )}
