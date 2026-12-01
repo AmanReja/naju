@@ -72,7 +72,7 @@ export default function HeroSection() {
 
               <button
                 type="button"
-                onClick={() => navigate("/courses")}
+                // onClick={() => navigate("/courses")}
                 className="group flex items-center justify-center gap-3 px-7 py-4 rounded-full bg-gradient-to-r from-[#b8860b] via-[#e0a82e] to-[#f0c24b] text-[#2a1238] font-bold text-sm shadow-xl shadow-amber-600/30 dark:shadow-amber-400/20 hover:brightness-110 hover:-translate-y-0.5 transition-all duration-300 active:scale-95"
               >
                 <BookOpen className="w-5 h-5" />
