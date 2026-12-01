@@ -1,0 +1,10 @@
+export const LOGIN = "LOGIN";
+export const LOGIN_OTP_REQUIRED = "LOGIN_OTP_REQUIRED"; // When password is ok, but OTP is sent
+export const SIGNUP = "SIGNUP";
+export const SEND_OTP = "SEND_OTP";
+export const VERIFY_OTP = "VERIFY_OTP";
+export const GET_ME = "GET_ME";
+export const LOGOUT = "LOGOUT";
+export const RESET_OTP_STATE = "RESET_OTP_STATE";
+export const CLEAR_AUTH_ERROR = "CLEAR_AUTH_ERROR";
+export const CLEAR_SUCCESS_MESSAGE = "CLEAR_SUCCESS_MESSAGE";
