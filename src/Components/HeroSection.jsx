@@ -153,7 +153,7 @@ export default function HeroSection() {
             <div className="hp-fade-up hp-delay-4 flex flex-col sm:flex-row gap-4 mt-9">
               <button
                 type="button"
-                onClick={() => navigate("/courses")}
+                // onClick={() => navigate("/courses")}
                 className="hp-font-title group flex items-center justify-center gap-3 px-7 py-4 rounded-full border border-[#e5c158] bg-gradient-to-r from-[#740001] via-[#9b111e] to-[#740001] dark:from-[#b8860b] dark:via-[#e0b23c] dark:to-[#b8860b] text-[#fdf5e6] dark:text-[#1d1208] font-black text-xs sm:text-sm tracking-wider shadow-xl shadow-[#740001]/30 dark:shadow-amber-500/20 hover:brightness-110 hover:-translate-y-0.5 transition-all duration-300 active:scale-95"
               >
                 <BookOpen className="w-5 h-5 text-amber-300 dark:text-[#1d1208]" />
