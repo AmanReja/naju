@@ -29,8 +29,16 @@ export default function Navbar() {
     setMobileMenuOpen(false);
   };
 
+  const activePill =
+    "bg-gradient-to-r from-[#b8860b] via-[#e0a82e] to-[#f0c24b] text-[#2a1238] shadow-md shadow-amber-600/30 dark:shadow-amber-400/20";
+  const idlePill =
+    "text-[#5a4668] dark:text-violet-200/80 hover:bg-[#2a1238]/5 dark:hover:bg-white/10 hover:text-[#9c1347] dark:hover:text-amber-300";
+
   return (
-    <header className="sticky top-0 z-50 bg-[#f8f6f0]/95 dark:bg-[#0c0c14]/95 backdrop-blur-xl border-b border-[#17172b]/10 dark:border-white/10 transition-colors duration-300">
+    <header className="sticky top-0 z-50 bg-[#fbf5ea]/90 dark:bg-[#0d0716]/90 backdrop-blur-xl transition-colors duration-300">
+      {/* Gold hairline at the bottom */}
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#b8860b]/60 dark:via-amber-300/40 to-transparent pointer-events-none" />
+
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="flex items-center justify-between h-[76px]">
           {/* BRAND LOGO */}
@@ -38,30 +46,30 @@ export default function Navbar() {
             onClick={() => handleNavigation("/")}
             className="flex items-center gap-3 group text-left"
           >
-            <div className="relative w-11 h-11 rounded-xl bg-[#17172b] dark:bg-amber-400 text-amber-400 dark:text-[#17172b] flex items-center justify-center shadow-lg shadow-indigo-950/15 dark:shadow-amber-500/10 group-hover:rotate-6 transition-all duration-300">
-              <Sparkles className="w-6 h-6" />
-              <span className="absolute -top-1 -right-1 w-3 h-3 bg-[#d97735] rounded-full border-2 border-[#f8f6f0] dark:border-[#0c0c14]" />
+            <div className="relative w-11 h-11 rounded-full p-[2px] bg-gradient-to-br from-[#e0a82e] via-[#c2185b] to-[#5b2a6e] dark:from-amber-300 dark:via-rose-500 dark:to-violet-700 shadow-lg shadow-purple-900/20 group-hover:rotate-12 transition-all duration-300">
+              <div className="w-full h-full rounded-full bg-[#2a1238] dark:bg-[#140a24] flex items-center justify-center">
+                <Sparkles className="w-5 h-5 text-amber-300" />
+              </div>
+              <span className="absolute -top-0.5 -right-0.5 w-3 h-3 bg-[#c2185b] rounded-full border-2 border-[#fbf5ea] dark:border-[#0d0716]" />
             </div>
 
             <div>
-              <h1 className="text-xl font-black tracking-tight text-[#17172b] dark:text-white leading-none transition-colors">
+              <h1 className="text-2xl font-black font-serif italic tracking-tight leading-none bg-gradient-to-r from-[#2a1238] to-[#9c1347] dark:from-amber-200 dark:to-rose-300 bg-clip-text text-transparent">
                 Naju
               </h1>
-              {/* <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#d97735] mt-1.5">
+              {/* <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#c2185b] mt-1.5">
                 Academy
               </p> */}
             </div>
           </button>
 
           {/* DESKTOP NAVIGATION */}
-          <nav className="hidden md:flex items-center gap-2">
+          <nav className="hidden md:flex items-center gap-1.5 p-1.5 rounded-full bg-[#2a1238]/5 dark:bg-white/5 border border-[#b8860b]/25 dark:border-amber-300/15">
             {/* Home */}
             <button
               onClick={() => handleNavigation("/")}
-              className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all ${
-                isActive("/")
-                  ? "bg-[#17172b] text-white dark:bg-amber-400 dark:text-[#0c0c14] shadow-sm"
-                  : "text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-[#17172b] hover:text-[#d97735] dark:hover:text-amber-400"
+              className={`px-5 py-2 rounded-full text-sm font-bold tracking-wide transition-all ${
+                isActive("/") ? activePill : idlePill
               }`}
             >
               Home
@@ -70,17 +78,15 @@ export default function Navbar() {
             {/* Courses */}
             <button
               onClick={() => handleNavigation("")}
-              className={`px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-all ${
-                isActive("")
-                  ? "bg-[#17172b] text-white dark:bg-amber-400 dark:text-[#0c0c14] shadow-sm"
-                  : "text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-[#17172b] hover:text-[#d97735] dark:hover:text-amber-400"
+              className={`px-5 py-2 rounded-full text-sm font-bold tracking-wide flex items-center gap-2 transition-all ${
+                isActive("") ? activePill : idlePill
               }`}
             >
               <BookOpen
                 className={`w-4 h-4 ${
-                  isActive("#")
-                    ? "text-amber-400 dark:text-[#0c0c14]"
-                    : "text-[#d97735]"
+                  isActive("")
+                    ? "text-[#2a1238]"
+                    : "text-[#c2185b] dark:text-rose-400"
                 }`}
               />
               Courses
@@ -91,9 +97,9 @@ export default function Navbar() {
               href="https://naju-phi.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-all text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-[#17172b] hover:text-[#d97735] dark:hover:text-amber-400"
+              className={`px-5 py-2 rounded-full text-sm font-bold tracking-wide flex items-center gap-2 transition-all ${idlePill}`}
             >
-              <ShoppingBag className="w-4 h-4 text-[#d97735]" />
+              <ShoppingBag className="w-4 h-4 text-[#c2185b] dark:text-rose-400" />
               Shop
             </a>
           </nav>
@@ -103,7 +109,7 @@ export default function Navbar() {
             {/* THEME TOGGLE BUTTON */}
             <button
               onClick={toggleTheme}
-              className="w-11 h-11 flex items-center justify-center rounded-xl bg-white dark:bg-[#17172b] border border-gray-200 dark:border-white/10 text-gray-700 dark:text-amber-400 hover:border-amber-400 dark:hover:border-amber-400 transition-all active:scale-95 shadow-sm"
+              className="w-11 h-11 flex items-center justify-center rounded-full bg-white/70 dark:bg-white/5 border border-[#b8860b]/40 dark:border-amber-300/25 text-[#5b2a6e] dark:text-amber-300 hover:border-[#c2185b] dark:hover:border-rose-400 hover:shadow-lg hover:shadow-amber-500/20 transition-all active:scale-95"
               aria-label="Toggle Theme"
               title={isDark ? "Switch to light mode" : "Switch to dark mode"}
             >
@@ -117,7 +123,7 @@ export default function Navbar() {
             {/* MOBILE MENU TOGGLE */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden w-11 h-11 flex items-center justify-center rounded-xl bg-white dark:bg-[#17172b] border border-gray-200 dark:border-white/10 text-[#17172b] dark:text-white hover:border-amber-400 transition-all"
+              className="md:hidden w-11 h-11 flex items-center justify-center rounded-full bg-gradient-to-br from-[#2a1238] to-[#4a1d5e] dark:from-[#241238] dark:to-[#3a1550] text-amber-300 border border-amber-300/30 hover:brightness-110 transition-all active:scale-95"
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
             >
@@ -133,15 +139,15 @@ export default function Navbar() {
 
       {/* MOBILE NAVIGATION DRAWER */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-gray-200 dark:border-white/10 bg-[#f8f6f0] dark:bg-[#0c0c14] px-5 py-5 transition-colors duration-300">
+        <div className="md:hidden border-t border-[#b8860b]/25 dark:border-amber-300/15 bg-[#fbf5ea] dark:bg-[#0d0716] px-5 py-5 transition-colors duration-300">
           <div className="max-w-7xl mx-auto space-y-2">
             {/* Home Link */}
             <button
               onClick={() => handleNavigation("/")}
-              className={`w-full flex items-center justify-between px-5 py-4 rounded-xl text-sm font-bold transition-all ${
+              className={`w-full flex items-center justify-between px-5 py-4 rounded-2xl text-sm font-bold transition-all ${
                 isActive("/")
-                  ? "bg-[#17172b] text-white dark:bg-amber-400 dark:text-[#0c0c14]"
-                  : "bg-white dark:bg-[#17172b] text-gray-700 dark:text-gray-200 hover:bg-amber-50 dark:hover:bg-[#202038]"
+                  ? activePill
+                  : "bg-white/70 dark:bg-white/5 border border-[#b8860b]/20 dark:border-amber-300/10 text-[#2a1238] dark:text-violet-100 hover:border-[#c2185b]/50 dark:hover:border-rose-400/40"
               }`}
             >
               Home
@@ -151,14 +157,14 @@ export default function Navbar() {
             {/* Courses Link */}
             <button
               onClick={() => handleNavigation("")}
-              className={`w-full flex items-center justify-between px-5 py-4 rounded-xl text-sm font-bold transition-all ${
+              className={`w-full flex items-center justify-between px-5 py-4 rounded-2xl text-sm font-bold transition-all ${
                 isActive("")
-                  ? "bg-[#17172b] text-white dark:bg-amber-400 dark:text-[#0c0c14]"
-                  : "bg-white dark:bg-[#17172b] text-gray-700 dark:text-gray-200 hover:bg-amber-50 dark:hover:bg-[#202038]"
+                  ? activePill
+                  : "bg-white/70 dark:bg-white/5 border border-[#b8860b]/20 dark:border-amber-300/10 text-[#2a1238] dark:text-violet-100 hover:border-[#c2185b]/50 dark:hover:border-rose-400/40"
               }`}
             >
               <span className="flex items-center gap-3">
-                <BookOpen className="w-4 h-4 text-[#d97735]" />
+                <BookOpen className="w-4 h-4 text-[#c2185b] dark:text-rose-400" />
                 Courses
               </span>
               <ArrowRight className="w-4 h-4" />
@@ -170,10 +176,10 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-between px-5 py-4 rounded-xl text-sm font-bold transition-all bg-white dark:bg-[#17172b] text-gray-700 dark:text-gray-200 hover:bg-amber-50 dark:hover:bg-[#202038]"
+              className="w-full flex items-center justify-between px-5 py-4 rounded-2xl text-sm font-bold transition-all bg-white/70 dark:bg-white/5 border border-[#b8860b]/20 dark:border-amber-300/10 text-[#2a1238] dark:text-violet-100 hover:border-[#c2185b]/50 dark:hover:border-rose-400/40"
             >
               <span className="flex items-center gap-3">
-                <ShoppingBag className="w-4 h-4 text-[#d97735]" />
+                <ShoppingBag className="w-4 h-4 text-[#c2185b] dark:text-rose-400" />
                 Shop
               </span>
               <ArrowRight className="w-4 h-4" />
@@ -183,17 +189,17 @@ export default function Navbar() {
             <div className="pt-2">
               <button
                 onClick={toggleTheme}
-                className="w-full flex items-center justify-between px-5 py-4 rounded-xl bg-white dark:bg-[#17172b] border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-200 text-sm font-bold shadow-sm"
+                className="w-full flex items-center justify-between px-5 py-4 rounded-2xl bg-gradient-to-br from-[#2a1238] to-[#4a1d5e] dark:from-[#241238] dark:to-[#3a1550] border border-amber-300/20 text-violet-100 text-sm font-bold shadow-md"
               >
                 <span className="flex items-center gap-3">
                   {isDark ? (
-                    <Sun className="w-4 h-4 text-amber-400" />
+                    <Sun className="w-4 h-4 text-amber-300" />
                   ) : (
-                    <Moon className="w-4 h-4 text-indigo-500" />
+                    <Moon className="w-4 h-4 text-amber-300" />
                   )}
                   <span>Appearance</span>
                 </span>
-                <span className="text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 font-semibold">
+                <span className="text-xs uppercase tracking-wider text-amber-200/80 font-semibold">
                   {isDark ? "Dark Mode" : "Light Mode"}
                 </span>
               </button>
