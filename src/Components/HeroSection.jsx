@@ -120,7 +120,7 @@ export default function HeroSection() {
             <div className="hp-fade-up hp-delay-1 inline-flex items-center gap-2.5 bg-[#fbf4e4]/80 dark:bg-white/5 backdrop-blur-md border border-[#b8860b]/45 dark:border-amber-300/30 rounded-full px-4 py-2 mb-7 shadow-sm transition-colors">
               <Sparkles className="w-4 h-4 text-[#9e741f] dark:text-amber-300 animate-pulse" />
               <span className="hp-font-title text-[11px] sm:text-xs font-extrabold tracking-[0.2em] text-[#740001] dark:text-amber-200">
-                INDIA&apos;S PREMIER MAGIC ACADEMY
+                INDIA&apos;S PREMIER MENTALISM ACADEMY
               </span>
             </div>
 
@@ -131,7 +131,7 @@ export default function HeroSection() {
                 Impossible.
               </span>
               <span className="block text-[#2b1b12] dark:text-[#fdf5e6] mt-2 transition-colors">
-                Learn Magic.
+                Learn Mentalism.
               </span>
             </h1>
 

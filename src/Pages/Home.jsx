@@ -13,6 +13,8 @@ import FeaturedProducts from '../Components/FeaturedProducts';
 import Newsletter from '../Components/Newsletter';
 import FeaturedCollection from '../Components/FeaturedCollection';
 import WorkshopFeature from '../Components/WorkshopFeature';
+import SocialAccounts from '../Components/SocialAccounts';
+import VideoSlider from '../Components/VideoSlider';
 
 
 export default function Home() {
@@ -37,6 +39,8 @@ export default function Home() {
         <HeroSection />
         {/* <Features /> */}
         <WorkshopFeature/>
+        <SocialAccounts/>
+        <VideoSlider/>
 
        
       </main>
